@@ -3,7 +3,8 @@ kind: Deployment
 metadata:
   name: cats-dogs-deployment
 spec:
-  replicas: 2
+  replicas: 4
+
   selector:
     matchLabels:
       app: cats-dogs
@@ -18,13 +19,21 @@ spec:
     metadata:
       labels:
         app: cats-dogs
+
     spec:
       containers:
         - name: cats-dogs
-          image: cats-dogs:v1
+          image: cats-dogs:v2
           imagePullPolicy: Never
+
           ports:
             - containerPort: 80
+
+          envFrom:
+            - configMapRef:
+                name: cats-dogs-config
+            - secretRef:
+                name: cats-dogs-secret
 
           resources:
             requests:
