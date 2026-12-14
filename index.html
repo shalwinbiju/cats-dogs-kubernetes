@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cats vs Dogs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #dcfce7;;
+            text-align: center;
+            padding: 60px;
+        }
+
+        .card {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #cccccc;
+        }
+
+        button {
+            padding: 15px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .cat {
+            background: #2563eb;
+        }
+
+        .dog {
+            background: #16a34a;
+        }
+
+        #result {
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Cats vs Dogs</h1>
+        <p>Vote for your favourite animal!</p>
+
+        <button class="cat" onclick="vote('Cats')">
+            🐱 Cats
+        </button>
+
+        <button class="dog" onclick="vote('Dogs')">
+            🐶 Dogs
+        </button>
+
+        <p id="result">Cast your vote!</p>
+        <p>Application Version: v2</p>
+        <p>Successfully updated using Kubernetes!</p>
+    </div>
+
+    <script>
+        let cats = 0;
+        let dogs = 0;
+
+        function vote(animal) {
+            if (animal === "Cats") {
+                cats++;
+            } else {
+                dogs++;
+            }
+
+            document.getElementById("result").innerText =
+                "Cats: " + cats + " | Dogs: " + dogs;
+        }
+    </script>
+
+</body>
+</html>
